@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZIA BALOCH — Personal</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* ????? ?? ??? ????? ?? ??? */
+      --accent: #FF6B6B;       /* accent / found color */
+      --bg-dark: #0f1724;
+      --bg-mid: #0b2438;
+      --text-color: #E6F1FF;
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(58,151,212,0.05), transparent),
+                  linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-dark) 100%);
+      color:var(--text-color);
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:36px;
+      overflow:hidden;
+    }
+
+    /* page container */
+    .card{
+      position:relative;
+      width:min(1000px, 92%);
+      max-width:1000px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border-radius:20px;
+      padding:40px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* decorative floating blobs */
+    .blob{
+      position:absolute;
+      filter: blur(30px);
+      opacity:0.18;
+      transform: translateZ(0);
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    .blob.a{width:420px;height:420px;border-radius:50%;background:linear-gradient(135deg,var(--accent), #FFB26B);left:-120px;top:-80px; animation: float1 12s ease-in-out infinite;}
+    .blob.b{width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,#3AA8D4,#7AE7C7);right:-120px;bottom:-60px; animation: float2 18s ease-in-out infinite;}
+
+    @keyframes float1 {
+      0% {transform: translateY(0) translateX(0) rotate(0deg) scale(1);}
+      50% {transform: translateY(-30px) translateX(12px) rotate(20deg) scale(1.03);}
+      100% {transform: translateY(0) translateX(0) rotate(0deg) scale(1);}
+    }
+    @keyframes float2 {
+      0% {transform: translateY(0) translateX(0) rotate(0deg) scale(1);}
+      50% {transform: translateY(30px) translateX(-18px) rotate(-18deg) scale(1.02);}
+      100% {transform: translateY(0) translateX(0) rotate(0deg) scale(1);}
+    }
+
+    /* content layout */
+    .content{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+    .left{
+      flex:1 1 380px;
+      min-width:260px;
+    }
+    .right{
+      flex:0 0 300px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* portrait / avatar */
+    .avatar{
+      width:220px;
+      height:220px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border: 1px solid rgba(255,255,255,0.03);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar .initial{
+      font-family: "Playfair Display", serif;
+      font-size:48px;
+      font-weight:600;
+      color:var(--accent);
+      letter-spacing:1px;
+    }
+    .avatar:after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, rgba(255,255,255,0.02), transparent);
+      mix-blend-mode: overlay;
+      pointer-events:none;
+    }
+
+    /* heading & typing name animation */
+    h1{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(26px, 4.6vw, 42px);
+      margin-bottom:12px;
+      color:var(--text-color);
+      letter-spacing:0.2px;
+    }
+
+    .name {
+      display:inline-block;
+      color:var(--accent);
+      white-space:nowrap;
+      border-right: 3px solid rgba(255,255,255,0.12);
+      padding-right:6px;
+      animation: caret 1s steps(1) infinite;
+      font-weight:700;
+    }
+    @keyframes caret{
+      50%{border-color: transparent;}
+    }
+
+    /* small tagline */
+    p.lead{
+      margin:12px 0 20px;
+      color:rgba(230,241,255,0.85);
+      font-size:15px;
+      line-height:1.5;
+      max-width:65ch;
+    }
+
+    /* buttons */
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      appearance:none;
+      border:0;
+      padding:10px 16px;
+      border-radius:10px;
+      background:linear-gradient(90deg,var(--accent), #FF9A74);
+      color:#082022;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 6px 20px rgba(255,107,107,0.16);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--text-color);
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow:none;
+    }
+    .btn:hover{ transform: translateY(-4px) }
+    .btn:active{ transform: translateY(-1px) }
+
+    /* small info list */
+    .info{
+      display:flex;
+      gap:14px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background: rgba(255,255,255,0.02);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* animated highlight line */
+    .highlight {
+      height:8px;
+      width:100%;
+      margin-top:22px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,107,107,0.14), rgba(58,168,212,0.14));
+      overflow:hidden;
+    }
+    .highlight .bar{
+      height:100%;
+      width:30%;
+      background: linear-gradient(90deg,var(--accent), #3AA8D4);
+      transform-origin:left;
+      animation: slide 6s linear infinite;
+    }
+    @keyframes slide {
+      0%{transform: translateX(-120%)}
+      50%{transform: translateX(10%)}
+      100%{transform: translateX(120%)}
+    }
+
+    /* Responsive */
+    @media (max-width:780px){
+      .content{flex-direction:column; gap:18px}
+      .right{order:-1}
+    }
+
+    /* Tiny typing-like name reveal using JS class */
+    .name.revealed{ animation: none; border-right: 0; }
+    .subtitle{ opacity:0; transform: translateY(6px); transition: .6s cubic-bezier(.2,.9,.3,1); }
+    .subtitle.show{ opacity:1; transform: translateY(0); }
+
+    /* Canvas overlay for gentle particles */
+    #particles{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      mix-blend-mode: screen;
+      opacity:0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Zia Baloch personal card">
+    <!-- decorative blobs -->
+    <div class="blob a" aria-hidden="true"></div>
+    <div class="blob b" aria-hidden="true"></div>
+
+    <!-- soft particle canvas -->
+    <canvas id="particles" width="1200" height="800" aria-hidden="true"></canvas>
+
+    <div class="content">
+      <div class="left">
+        <h1>Hello — I'm <span class="name" id="name">ZIA BALOCH</span></h1>
+
+        <p class="lead subtitle" id="lead">Designer • Developer • Creator — crafting clean, animated, and modern web experiences.</p>
+
+        <div class="btns">
+          <button class="btn" onclick="alert('Hi from Zia!')">Say Hi</button>
+          <button class="btn secondary" onclick="downloadCard()">Download vCard</button>
+        </div>
+
+        <div class="info" aria-hidden="false">
+          <div class="chip">Location: Balochistan (example)</div>
+          <div class="chip">Role: Web & UI</div>
+          <div class="chip">Favorite Color: <strong style="color:var(--accent); margin-left:6px">Found</strong></div>
+        </div>
+
+        <div class="highlight" aria-hidden="true"><div class="bar"></div></div>
+      </div>
+
+      <div class="right">
+        <div class="avatar" title="Z">
+          <div class="initial">ZB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========== Simple typing-like reveal for the name ========== */
+    (function revealName(){
+      const nameEl = document.getElementById('name');
+      const lead = document.getElementById('lead');
+
+      // simulate typed reveal (fast & accessible)
+      const full = nameEl.textContent.trim();
+      nameEl.textContent = '';
+      nameEl.classList.remove('revealed');
+
+      let i = 0;
+      const speed = 55; // ms per char
+      const write = () => {
+        if (i <= full.length-1) {
+          nameEl.textContent += full.charAt(i);
+          i++;
+          setTimeout(write, speed);
+        } else {
+          // done
+          nameEl.classList.add('revealed');
+          // show subtitle
+          setTimeout(()=> lead.classList.add('show'), 140);
+        }
+      };
+      write();
+    })();
+
+    /* ========== Gentle particle system on canvas ========== */
+    (function particles(){
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = canvas.clientWidth;
+      let h = canvas.height = canvas.clientHeight;
+
+      // resize
+      window.addEventListener('resize', ()=> {
+        w = canvas.width = canvas.clientWidth;
+        h = canvas.height = canvas.clientHeight;
+      });
+
+      // create particles
+      const N = Math.max(12, Math.floor((w*h)/80000)); // density
+      const parts = [];
+      for(let i=0;i<N;i++){
+        parts.push({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: 0.5 + Math.random()*2.2,
+          vx: (Math.random()-0.5)*0.3,
+          vy: (Math.random()-0.5)*0.3,
+          hue: 200 + Math.random()*100
+        });
+      }
+
+      function update(){
+        ctx.clearRect(0,0,w,h);
+        for(const p of parts){
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w+10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h+10) p.y = -10;
+
+          // draw soft circle
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*10);
+          grad.addColorStop(0, 'rgba(255,255,255,0.18)');
+          grad.addColorStop(0.2, 'rgba(255,255,255,0.06)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r*8, 0, Math.PI*2);
+          ctx.fill();
+        }
+        requestAnimationFrame(update);
+      }
+      update();
+    })();
+
+    /* ========== small helper to download a vCard (demo) ========== */
+    function downloadCard(){
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:ZIA BALOCH',
+        'N:Baloch;Zia;;;',
+        'TITLE:Web Designer / Developer',
+        'EMAIL:zia@example.com',
+        'TEL;TYPE=work,voice:+92-XXX-XXXXXXX',
+        'END:VCARD'
+      ].join('\\n');
+
+      const blob = new Blob([vcard], {type:'text/vcard'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Zia_Baloch.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ========== Accessibility: prefers-reduced-motion respects ========== */
+    (function checkMotionPref(){
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mq.matches){
+        document.querySelectorAll('.blob').forEach(b => b.style.animation = 'none');
+        document.querySelectorAll('.bar').forEach(b => b.style.animation = 'none');
+      }
+    })();
+  </script>
+</body>
+</html>
